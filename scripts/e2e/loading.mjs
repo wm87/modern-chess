@@ -54,7 +54,8 @@ export async function checkLoading(browser, url) {
       await new Promise((resolve) => setTimeout(resolve, DELAY));
       await route.continue();
     });
-    await slow.goto(url);
+    // WebKit counts the delayed file as part of the page and would wait for it here.
+    await slow.goto(url, { waitUntil: 'domcontentloaded' });
     await slow.locator('.stage[data-view="loading"] .loading').waitFor();
     await slow.waitForTimeout(DELAY - 200);
     await slowTools.shot('20-laden');
