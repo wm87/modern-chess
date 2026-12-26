@@ -41,7 +41,8 @@ export class Sound {
     if (!this.enabled || !('AudioContext' in globalThis)) return;
     this.#context ??= new AudioContext();
     // Browsers keep audio suspended until the first interaction with the page.
-    if (this.#context.state === 'suspended') void this.#context.resume();
+    // Firefox rejects the request if the page is closed before the audio has started.
+    if (this.#context.state === 'suspended') this.#context.resume().catch(() => undefined);
     for (const knock of KNOCKS[cue]) this.#knock(this.#context, knock);
   }
 
