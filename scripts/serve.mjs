@@ -22,11 +22,14 @@ const TYPES = {
 };
 
 const HEADERS = {
-  // Both are required for the multi-threaded engine, see vite.config.ts.
-  'Cross-Origin-Opener-Policy': 'same-origin',
-  'Cross-Origin-Embedder-Policy': 'require-corp',
   'X-Content-Type-Options': 'nosniff',
   'X-Served-By': SIGNATURE,
+};
+
+/** Both are required for the multi-threaded engine, see vite.config.ts. */
+const ISOLATION = {
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Embedder-Policy': 'require-corp',
 };
 
 /** Returns `null` for paths that are malformed or lead out of the folder. */
@@ -41,9 +44,9 @@ function fileFor(url, folder) {
   }
 }
 
-async function answer(request, response, folder) {
+async function answer(request, response, folder, common) {
   const fail = (status, text) => {
-    response.writeHead(status, { ...HEADERS, 'Content-Type': TYPES['.txt'] });
+    response.writeHead(status, { ...common, 'Content-Type': TYPES['.txt'] });
     response.end(text);
   };
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -59,7 +62,7 @@ async function answer(request, response, folder) {
 
   const tag = `"${info.size.toString(36)}-${Math.trunc(info.mtimeMs).toString(36)}"`;
   // The browser asks every time, so that a new version appears without a forced reload.
-  const headers = { ...HEADERS, 'Cache-Control': 'no-cache', ETag: tag };
+  const headers = { ...common, 'Cache-Control': 'no-cache', ETag: tag };
   if (request.headers['if-none-match'] === tag) {
     response.writeHead(304, headers);
     response.end();
@@ -81,11 +84,13 @@ async function answer(request, response, folder) {
  * Rejects if the port is taken. Port 0 picks a free one.
  * @param {number} port
  * @param {string} [folder]
+ * @param {boolean} [isolated] Without isolation the server behaves like GitHub Pages.
  * @returns {Promise<import('node:http').Server>}
  */
-export function serve(port, folder = DIST) {
+export function serve(port, folder = DIST, isolated = true) {
+  const common = isolated ? { ...HEADERS, ...ISOLATION } : HEADERS;
   const server = createServer((request, response) => {
-    answer(request, response, folder).catch(() => response.destroy());
+    answer(request, response, folder, common).catch(() => response.destroy());
   });
   return new Promise((resolve, reject) => {
     server.once('error', reject);

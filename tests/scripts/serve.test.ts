@@ -58,6 +58,17 @@ describe('Spielserver', () => {
     });
   });
 
+  it('verhält sich auf Wunsch wie ein Webserver ohne diese Header', async () => {
+    const plain = await serve(0, join(folder, 'dist'), false);
+    const { port } = plain.address() as AddressInfo;
+    const response = await fetch(`http://127.0.0.1:${port}/`);
+    expect(await response.text()).toBe('<h1>Schach</h1>');
+    expect(response.headers.get('cross-origin-opener-policy')).toBeNull();
+    expect(response.headers.get('cross-origin-embedder-policy')).toBeNull();
+    plain.closeAllConnections();
+    plain.close();
+  });
+
   it('nennt für die Engine den Typ, den der Browser verlangt', async () => {
     expect((await get('/engine/test.wasm?v=1')).headers['content-type']).toBe('application/wasm');
   });

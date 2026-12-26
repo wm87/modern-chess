@@ -2,10 +2,8 @@
 // E2E_BROWSER selects chrome (default), msedge, firefox or webkit. The latter two
 // have to be installed once with "npx playwright-core install firefox webkit".
 import { mkdir } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit } from 'playwright-core';
-import { preview } from 'vite';
-import { serve } from '../serve.mjs';
+import { DIST, serve } from '../serve.mjs';
 import { playAnalysis } from './analysis.mjs';
 import { playDesktop } from './desktop.mjs';
 import { checkEnding } from './ending.mjs';
@@ -14,8 +12,6 @@ import { playMobile } from './mobile.mjs';
 import { playWithMouse } from './mouse.mjs';
 import { solvePuzzles } from './puzzles.mjs';
 import { SHOTS, TIMEOUT, announce, expect, helpersFor, open, report } from './support.mjs';
-
-const root = fileURLToPath(new URL('../../', import.meta.url));
 
 /** Hosts such as GitHub Pages cannot send the headers that threads require. */
 async function playWithoutThreads(browser, url) {
@@ -69,26 +65,24 @@ const browser = await (other ? other.launch(options) : chromium.launch({ channel
 process.stdout.write(`Browser: ${name} ${browser.version()}\n`);
 
 await serve(4180);
-const isolated = 'http://127.0.0.1:4180/';
-const bare = await preview({
-  root,
-  logLevel: 'error',
-  base: './',
-  configFile: false,
-  preview: { port: 4190 },
-});
-const [plain] = bare.resolvedUrls.local;
+await serve(4190, DIST, false);
+
+const run = async (part, port = 4180) => {
+  await part(browser, `http://127.0.0.1:${port}/`);
+  // Pages left open would go on computing and slow down everything that follows.
+  await Promise.all(browser.contexts().map((context) => context.close()));
+};
 try {
-  await checkLoading(browser, isolated);
-  await checkEnding(browser, isolated);
-  await playWithMouse(browser, isolated);
-  await playDesktop(browser, isolated);
-  await playAnalysis(browser, isolated);
-  await solvePuzzles(browser, isolated);
+  await run(checkLoading);
+  await run(checkEnding);
+  await run(playWithMouse);
+  await run(playDesktop);
+  await run(playAnalysis);
+  await run(solvePuzzles);
   // Dragging with a finger can only be simulated in browsers based on Chromium.
-  if (!other) await playMobile(browser, isolated);
-  await playWithoutThreads(browser, plain);
-  await playWithBrokenEngine(browser, isolated);
+  if (!other) await run(playMobile);
+  await run(playWithoutThreads, 4190);
+  await run(playWithBrokenEngine);
 } finally {
   await browser.close();
 }
