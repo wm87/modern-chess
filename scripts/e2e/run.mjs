@@ -64,10 +64,13 @@ const options = name === 'firefox' ? screen : {};
 const browser = await (other ? other.launch(options) : chromium.launch({ channel: name }));
 process.stdout.write(`Browser: ${name} ${browser.version()}\n`);
 
-await serve(4180);
-await serve(4190, DIST, false);
+// Browsers refuse to open some ports, for example 4190, which belongs to a mail protocol.
+const ISOLATED_PORT = 4180;
+const PLAIN_PORT = 4181;
+await serve(ISOLATED_PORT);
+await serve(PLAIN_PORT, DIST, false);
 
-const run = async (part, port = 4180) => {
+const run = async (part, port = ISOLATED_PORT) => {
   await part(browser, `http://127.0.0.1:${port}/`);
   // Pages left open would go on computing and slow down everything that follows.
   await Promise.all(browser.contexts().map((context) => context.close()));
@@ -81,7 +84,7 @@ try {
   await run(solvePuzzles);
   // Dragging with a finger can only be simulated in browsers based on Chromium.
   if (!other) await run(playMobile);
-  await run(playWithoutThreads, 4190);
+  await run(playWithoutThreads, PLAIN_PORT);
   await run(playWithBrokenEngine);
 } finally {
   await browser.close();
