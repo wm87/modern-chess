@@ -1,0 +1,185 @@
+.dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.5rem;
+  overflow-y: auto;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.6);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 60%);
+}
+
+.dialog[open],
+.dialog-group {
+  display: grid;
+  gap: 1rem;
+}
+
+.dialog::backdrop {
+  background: rgb(8 10 13 / 65%);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-footer {
+  justify-content: flex-end;
+}
+
+/* In the middle of the board, as a mated king usually stands at its edge. */
+.end-card {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  gap: 0.6rem;
+  width: min(25rem, 100% - 1rem);
+  height: fit-content;
+  margin: auto;
+  padding: 1.25rem;
+  text-align: center;
+  background: rgb(29 33 40 / 94%);
+  border: 2px solid var(--accent);
+  border-radius: calc(var(--radius) * 1.6);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 60%);
+  /* Leaves time to see the last move. */
+  animation: announce 0.35s 0.9s both;
+}
+
+.end-card h2 {
+  color: var(--accent);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+@keyframes announce {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+
+fieldset .option {
+  padding: 0 0.9rem;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.option:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 5px;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.field select,
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.7rem;
+  color: var(--text);
+  font: inherit;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.field textarea {
+  font-family: Consolas, ui-monospace, monospace;
+  resize: vertical;
+}
+
+.promotions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.promotion {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  color: #26221b;
+  font: inherit;
+  background: #d9c7a3;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.promotion:hover {
+  border-color: var(--accent);
+}
+
+.promotion img {
+  width: 100%;
+  max-width: 4.5rem;
+}
+
+.statistics {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.statistics th,
+.statistics td {
+  padding: 0.4rem 0.5rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+.statistics th:first-child,
+.statistics td:first-child {
+  text-align: left;
+}

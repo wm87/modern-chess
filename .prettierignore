@@ -1,0 +1,7 @@
+dist
+coverage
+.tools
+public/engine
+public/openings.json
+package-lock.json
+LICENSE

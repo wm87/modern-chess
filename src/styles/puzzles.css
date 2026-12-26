@@ -1,0 +1,47 @@
+/* The game waits in the background, so nothing around the board belongs to the puzzle. */
+[data-mode='puzzles'] .player,
+[data-mode='puzzles'] .score-bar {
+  visibility: hidden;
+}
+
+.puzzle-status {
+  min-height: 2.9em;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.puzzle-status[data-feedback='right'],
+.puzzle-status[data-feedback='solved'],
+.puzzle-change {
+  color: #84d79a;
+}
+
+.puzzle-status[data-feedback='wrong'],
+.puzzle-change.loss {
+  color: var(--danger);
+}
+
+.puzzle-moves {
+  min-height: 1.45em;
+}
+
+.puzzle-scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.puzzle-scores p {
+  display: grid;
+  align-content: start;
+  padding: 0.5rem 0.65rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  background: var(--raised);
+  border-radius: var(--radius);
+}
+
+.puzzle-scores strong {
+  color: var(--text);
+  font-size: 1rem;
+}

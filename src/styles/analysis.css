@@ -1,0 +1,271 @@
+.score-bar {
+  position: relative;
+  flex: 0 0 1.75rem;
+  overflow: hidden;
+  background: #30343b;
+  border-radius: 6px;
+}
+
+.score-bar.empty {
+  visibility: hidden;
+}
+
+.score-fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #ece6d8;
+  transition: height 0.3s ease-out;
+}
+
+.score-bar.flipped .score-fill {
+  top: 0;
+  bottom: auto;
+}
+
+.score-label {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  color: #14171c;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+
+.analysis {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.engine-info {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lines {
+  display: grid;
+  align-content: start;
+  min-height: calc(var(--lines, 3) * 1.9rem);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  align-items: center;
+  height: 1.9rem;
+  font-size: 0.9rem;
+}
+
+.line:nth-child(2) .line-score {
+  color: #84d79a;
+}
+
+.line-waiting {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* One row per line. The rest can be reached by scrolling sideways. */
+.line-moves {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.line-move {
+  flex: none;
+  padding: 0.15rem 0.3rem;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.line-move:hover {
+  background: var(--raised);
+}
+
+.line-move:focus-visible {
+  outline-offset: -3px;
+}
+
+.reference {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.variations li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-size: 0.85rem;
+}
+
+.variation {
+  overflow: hidden;
+  color: #8fb8f2;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.variations h3,
+.reference h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.reference .table-verdict {
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.reference-moves li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.reference-moves .line-move {
+  text-align: left;
+}
+
+.reference-moves span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reference-moves .note {
+  min-height: 0;
+  font-size: 0.8rem;
+}
+
+.threat {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.move.explored:not([aria-current]) {
+  color: #8fb8f2;
+}
+
+.review {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.review:empty,
+.reference:empty {
+  display: none;
+}
+
+.review-line {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.review progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.review-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.review-side {
+  display: grid;
+  font-size: 0.9rem;
+}
+
+.review-side strong {
+  font-size: 1.4rem;
+}
+
+.review-side ul {
+  color: var(--muted);
+}
+
+.graph {
+  width: 100%;
+  height: 5rem;
+  background: #30343b;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.graph polygon {
+  fill: #ece6d8;
+}
+
+.graph line {
+  vector-effect: non-scaling-stroke;
+}
+
+.graph-middle {
+  stroke: #8b919c;
+  stroke-dasharray: 4 4;
+}
+
+.graph-cursor {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+@media (max-width: 60rem) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    padding: 0 0.75rem 1rem;
+  }
+
+  .header {
+    padding: 0.6rem 0.75rem;
+  }
+
+  /* One row to swipe through leaves more room for the board. */
+  .menu {
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 5px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .menu .button {
+    flex: none;
+  }
+
+  .board-row {
+    height: min(calc(100vw - 1.5rem), 75dvh);
+  }
+
+  .score-bar.empty + .stage[data-view='2d'] {
+    width: min(100cqw, 100cqh);
+  }
+
+  .score-bar.empty {
+    display: none;
+  }
+
+  /* Grows with the game, so that the buttons stay close to the board. */
+  .moves {
+    flex: none;
+    min-height: 0;
+    max-height: 10rem;
+  }
+}

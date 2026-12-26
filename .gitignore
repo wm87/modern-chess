@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+.tools/
+public/engine/
+public/openings.json
+*.log
+.DS_Store

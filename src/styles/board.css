@@ -1,0 +1,270 @@
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
+  gap: 1.25rem;
+  max-width: 100rem;
+  height: calc(100dvh - 4.5rem);
+  min-height: 34rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.panel {
+  overflow-y: auto;
+}
+
+.table {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.board-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 0;
+  container-type: size;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  container-type: size;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 45%);
+  touch-action: none;
+  user-select: none;
+}
+
+/* Invisible under the 3D board and while it loads, but there for keyboard and screen reader. */
+.stage:not([data-view='2d']) .board {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading {
+  color: var(--muted);
+}
+
+.stage:not([data-view='loading']) .loading {
+  display: none;
+}
+
+/* Appears late, so that it does not flash up when loading is quick. */
+.stage[data-view='loading'] .loading {
+  animation: appear 0.3s 0.6s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* As wide as the board, so that the score bar stands right next to it. */
+.stage[data-view='2d'] {
+  flex: none;
+  width: min(100cqw - 2.35rem, 100cqh);
+}
+
+.stage[data-view='2d'] .scene {
+  display: none;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.scene canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.square {
+  --mark: none;
+  --tint: none;
+  position: relative;
+  padding: 0;
+  font: inherit;
+  background: var(--mark), var(--tint), var(--base);
+  border: 0;
+}
+
+.square.light {
+  --base: var(--square-light);
+  color: var(--square-dark);
+}
+
+.square.dark {
+  --base: var(--square-dark);
+  color: var(--square-light);
+}
+
+.square.last {
+  --tint: linear-gradient(rgb(240 198 60 / 42%), rgb(240 198 60 / 42%));
+}
+
+.square.check {
+  --tint: radial-gradient(circle, rgb(255 40 30 / 90%), rgb(255 40 30 / 25%) 70%);
+}
+
+.square.hint {
+  --tint: linear-gradient(rgb(45 140 255 / 60%), rgb(45 140 255 / 60%));
+}
+
+.square.selected {
+  --tint: linear-gradient(rgb(60 175 95 / 65%), rgb(60 175 95 / 65%));
+}
+
+.square.target {
+  --mark: radial-gradient(circle, rgb(20 60 30 / 50%) 20%, transparent 21%);
+}
+
+.square.target.occupied {
+  --mark: radial-gradient(circle, transparent 60%, rgb(20 60 30 / 55%) 61%);
+}
+
+.square.movable,
+.square.target {
+  cursor: pointer;
+}
+
+.square:focus-visible {
+  z-index: 1;
+  outline-offset: -4px;
+}
+
+.square::before,
+.square::after {
+  position: absolute;
+  font-size: clamp(0.55rem, 1.6cqmin, 0.85rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.square::before {
+  top: 6%;
+  left: 6%;
+  content: attr(data-rank);
+}
+
+.square::after {
+  right: 6%;
+  bottom: 6%;
+  content: attr(data-file);
+}
+
+.pieces {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.arrows [data-kind='best'] {
+  fill: rgb(24 128 66 / 82%);
+}
+
+.arrows [data-kind='alternative'] {
+  fill: rgb(40 100 205 / 62%);
+}
+
+.arrows [data-kind='threat'] {
+  fill: rgb(217 45 32 / 82%);
+}
+
+.piece {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  transition: transform 0.2s ease-out;
+}
+
+.piece.dragging {
+  z-index: 1;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 45%));
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    transition: none;
+  }
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.6rem;
+  padding: 0 0.75rem;
+  border-left: 4px solid transparent;
+  border-radius: 6px;
+}
+
+.player.active {
+  background: var(--surface);
+  border-left-color: var(--accent);
+}
+
+.player-name {
+  font-weight: 600;
+}
+
+.player-thinking {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.player-material {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.player-material img {
+  width: 1.4rem;
+  margin-right: -0.4rem;
+}
+
+.player-material img:last-of-type {
+  margin-right: 0.3rem;
+}
+
+.player-clock {
+  margin-left: auto;
+  padding: 0.1rem 0.7rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--raised);
+  border-radius: 6px;
+}
+
+.player-clock.low {
+  color: #fff;
+  background: #b3261e;
+}
