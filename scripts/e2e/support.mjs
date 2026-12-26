@@ -3,7 +3,18 @@ import { fileURLToPath } from 'node:url';
 
 export const SHOTS = fileURLToPath(new URL('../../.tools/screenshots/', import.meta.url));
 
+/** Computers without a graphics card, as used by GitHub, draw the 3D board slowly. */
+export const TIMEOUT = process.env.CI ? 30_000 : 8000;
+
 export const report = { failures: 0, problems: [] };
+
+/** On GitHub the text also appears on the overview page of the run. */
+export function announce(text) {
+  process.stdout.write(`${text}\n`);
+  if (process.env.GITHUB_ACTIONS) {
+    process.stdout.write(`::error::${text.replaceAll('%', '%25').replaceAll('\n', '%0A')}\n`);
+  }
+}
 
 export function expect(condition, message) {
   if (!condition) throw new Error(message);
@@ -12,7 +23,7 @@ export function expect(condition, message) {
 export async function open(browser, url, options) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(TIMEOUT);
   page.on('pageerror', ({ message }) => report.problems.push(message));
   page.on('console', (message) => {
     if (message.type() === 'error') report.problems.push(message.text());
@@ -36,7 +47,7 @@ export function helpersFor(page) {
     } catch (error) {
       report.failures += 1;
       const reason = error.message.split('\n').slice(0, 4).join(' | ');
-      process.stdout.write(`FEHLER ${name}: ${reason}\n`);
+      announce(`FEHLER ${name}: ${reason}`);
       await shot(`fehler-${report.failures}`);
     }
   };
@@ -50,7 +61,7 @@ export function helpersFor(page) {
 
   /** Waits for the computer's answer and overrules the coach if necessary. */
   const waitForTurn = async (count) => {
-    const deadline = Date.now() + 15_000;
+    const deadline = Date.now() + 2 * TIMEOUT;
     while (Date.now() < deadline) {
       const keep = button('Trotzdem spielen');
       if (await keep.isVisible()) await keep.click();

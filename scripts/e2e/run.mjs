@@ -13,7 +13,7 @@ import { checkLoading } from './loading.mjs';
 import { playMobile } from './mobile.mjs';
 import { playWithMouse } from './mouse.mjs';
 import { solvePuzzles } from './puzzles.mjs';
-import { SHOTS, expect, helpersFor, open, report } from './support.mjs';
+import { SHOTS, TIMEOUT, announce, expect, helpersFor, open, report } from './support.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -33,7 +33,7 @@ async function playWithoutThreads(browser, url) {
 async function playWithBrokenEngine(browser, url) {
   const context = await browser.newContext();
   const page = await context.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(TIMEOUT);
   const { button, newGame, plies, step, useKeyboard, waitForTurn } = helpersFor(page);
   await step('Ausfall der Engine wird gemeldet und behoben', async () => {
     await context.route('**/*.wasm', (route) => route.abort());
@@ -88,6 +88,6 @@ try {
 }
 
 const { failures, problems } = report;
-for (const problem of new Set(problems)) process.stdout.write(`Konsole: ${problem}\n`);
+for (const problem of new Set(problems)) announce(`Konsole: ${problem}`);
 process.stdout.write(`${failures} Schritte fehlgeschlagen, ${problems.length} Konsolenfehler\n`);
 process.exit(failures + problems.length > 0 ? 1 : 0);

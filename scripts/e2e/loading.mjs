@@ -1,5 +1,5 @@
 // Checks which board players see while the page loads.
-import { expect, helpersFor } from './support.mjs';
+import { TIMEOUT, expect, helpersFor } from './support.mjs';
 
 const SCENE_FILE = '**/board-scene*.js';
 const DELAY = 1200;
@@ -27,7 +27,7 @@ async function openWith(browser, script) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await context.addInitScript(script);
   const page = await context.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(TIMEOUT);
   return page;
 }
 
