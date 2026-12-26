@@ -50,6 +50,12 @@ async function playWithBrokenEngine(browser, url) {
   });
 }
 
+// Also covers rejected promises, which would otherwise end the test without a visible reason.
+process.on('uncaughtException', (error) => {
+  announce(`ABBRUCH ${error.stack ?? error}`);
+  process.exit(1);
+});
+
 await mkdir(SHOTS, { recursive: true });
 const name = process.env.E2E_BROWSER ?? 'chrome';
 const other = { firefox, webkit }[name];

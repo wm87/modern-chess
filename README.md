@@ -4,34 +4,111 @@
 
 # Modern Chess
 
-**Schach als 3D-Brett im Browser. Gegen Stockfish in elf Stufen oder zu zweit am selben Gerät.**
+**Schach als 3D-Brett im Browser. Gegen Stockfish in elf Stufen spielen, Taktik üben und Partien auswerten.**
 
 [![Testen und veröffentlichen](https://github.com/wm87/modern-chess/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wm87/modern-chess/actions/workflows/ci.yml)
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL_2-000000?logo=threedotjs&logoColor=white)](src/scene/viewport.ts)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](vite.config.ts)
+[![Stockfish 19](https://img.shields.io/badge/Stockfish-19-3B7A3B)](https://github.com/nmrugg/stockfish.js)
 [![Lizenz: GPL-3.0](https://img.shields.io/badge/Lizenz-GPL--3.0-1F5FD0)](LICENSE)
 
-### [▶ Jetzt spielen](https://wm87.github.io/modern-chess/)
+### [▶ Live-Demo öffnen](https://wm87.github.io/modern-chess/)
 
 Kostenlos · ohne Anmeldung · ohne Werbung
 
-[![Schachbrett in 3D mitten in einer Partie: Pfeile zeigen die besten Züge, rechts stehen Varianten und Zugliste](assets/screenshot.png)](https://wm87.github.io/modern-chess/)
+[![Schachbrett in 3D mitten in einer Partie: Pfeile zeigen die besten Züge, rechts stehen Varianten und Zugliste](docs/showcase/analyse.webp)](https://wm87.github.io/modern-chess/)
 
 </div>
 
-Ein Brett aus Nussbaum, Figuren zum Anfassen und ein Gegner, der sich vom Einsteiger bis Stockfish 19 steigert. Beim Lernen helfen ein Trainer, der vor groben Fehlern warnt, 9152 Taktikaufgaben und eine Auswertung ganzer Partien. Gerechnet wird auf dem eigenen Gerät. Zum Start lädt das Spiel komprimiert rund 1,5 MB, das meiste davon ist Stockfish.
+Ein Brett aus Nussbaum, Figuren zum Anfassen und ein Gegner, der sich vom Einsteiger bis Stockfish 19 steigert. Beim Lernen helfen ein Trainer, der vor groben Fehlern warnt, 9152 Taktikaufgaben und die Auswertung ganzer Partien. Gerechnet wird auf dem eigenen Gerät.
 
 > [!NOTE]
-> Partien über das Internet gibt es nicht. Auf der Webseite rechnet Stockfish außerdem etwas schwächer als auf dem eigenen Rechner. Warum, steht unter [Grenzen](#grenzen).
+> Partien über das Internet gibt es nicht. In der Live-Demo rechnet Stockfish außerdem etwas schwächer als auf dem eigenen Rechner. Warum, steht unter [Grenzen](#grenzen).
 
-**Inhalt:** [Schnellstart](#schnellstart) · [Bedienung](#bedienung) · [Funktionen](#funktionen) · [Computergegner](#computergegner) · [Regeln](#regeln) · [Architektur](#architektur) · [Entwicklung](#entwicklung) · [Veröffentlichen](#veröffentlichen) · [Datenschutz](#datenschutz) · [Grenzen](#grenzen) · [Lizenz](#lizenz)
+**Inhalt:** [Live-Demo](#live-demo) · [Funktionen](#funktionen) · [Schnellstart](#schnellstart) · [Bedienung](#bedienung) · [Computergegner](#computergegner) · [Regeln](#regeln) · [Architektur](#architektur) · [Entwicklung](#entwicklung) · [Betrieb](#betrieb) · [Datenschutz](#datenschutz) · [Grenzen](#grenzen) · [Lizenz](#lizenz)
+
+## Live-Demo
+
+**<https://wm87.github.io/modern-chess/>**
+
+Die Demo ist das vollständige Spiel. Zum Start lädt sie komprimiert rund 1,5 MB, das meiste davon ist Stockfish.
+
+| Ausprobieren            | So geht es                                               |
+| ----------------------- | -------------------------------------------------------- |
+| Gegen den Computer      | „Neue Partie“, Spielstärke wählen, „Partie starten“      |
+| Taktikaufgaben          | „Aufgaben“ im Kopf der Seite                             |
+| Die besten Züge sehen   | „Analyse“ neben dem Brett                                |
+| Eigene Partie auswerten | „PGN / FEN“, Partie einfügen und laden, dann „Auswerten“ |
+| Zu zweit spielen        | „Neue Partie“, „Zu zweit an diesem Gerät“                |
+
+## Funktionen
+
+**9152 Taktikaufgaben**
+
+Sie stammen aus echten Partien, sind nach 23 Themen sortiert und passen sich der eigenen Wertung an. Es zählt der erste Versuch. Tipp und Lösung gibt es trotzdem.
+
+[![Taktikaufgabe auf dem 3D-Brett, daneben die Rückmeldung „Richtig! Wie geht es weiter?“ und die eigene Wertung](docs/showcase/aufgaben.webp)](https://wm87.github.io/modern-chess/)
+
+**Ganze Partien auswerten**
+
+Genauigkeit für beide Seiten, eine Verlaufskurve und zu schwächeren Zügen die bessere Fortsetzung. Beim Auswerten rechnen mehrere Engines gleichzeitig, jede an einer anderen Stellung.
+
+[![Auswertung einer Partie mit Genauigkeit, Verlaufskurve und einem markierten Fehler](docs/showcase/auswertung.webp)](https://wm87.github.io/modern-chess/)
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Trainer**
+
+Prüft den eigenen Zug, bevor der Computer antwortet, und nennt bei groben Fehlern einen besseren.
+
+<img src="docs/showcase/trainer.webp" alt="Warnung vor einem groben Fehler mit den Knöpfen Zurücknehmen und Trotzdem spielen">
+
+</td>
+<td width="50%" valign="top">
+
+**2D-Brett und Eröffnungsbuch**
+
+Wer es klassisch mag, schaltet um. Pfeile und bekannte Fortsetzungen gibt es in beiden Ansichten.
+
+<img src="docs/showcase/brett-2d.webp" alt="Flaches Brett mit Pfeilen, Varianten und Eröffnungsbuch">
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Klares Ende**
+
+Schachmatt, Patt und Remis erscheinen groß auf dem Brett, mit einem Klick geht es weiter.
+
+<img src="docs/showcase/schachmatt.webp" alt="Meldung Schachmatt auf dem 3D-Brett">
+
+</td>
+<td width="50%" valign="top">
+
+**Elf Spielstufen**
+
+Dazu Schachuhr von Bullet bis klassisch und alle 960 Startstellungen von Schach960.
+
+<img src="docs/showcase/neue-partie.webp" alt="Auswahl von Gegner, Spielstärke, Farbe, Startstellung und Bedenkzeit">
+
+</td>
+</tr>
+</table>
+
+- **Die nächsten besten Züge** als bis zu fünf Varianten mit Bewertung, jeder Zug ist anklickbar
+- **Was droht?** zeigt, was der Gegner am liebsten spielen würde
+- **Analysebrett** für eigene Varianten, die mit der Partie gespeichert und als PGN ausgegeben werden
+- **PGN und FEN** laden, kopieren und speichern
+- **Weiterspielen** nach dem Neuladen, mitsamt Uhr, Varianten und Statistik
+- **Ohne 3D und ohne Maus:** Fehlt WebGL 2, erscheint das 2D-Brett. Jedes Feld hat eine Beschreibung für Vorleseprogramme
 
 ## Schnellstart
 
-Zum Spielen genügt der Browser: **<https://wm87.github.io/modern-chess/>**
-
-Auf dem eigenen Rechner läuft es mit Node.js ab Version 24:
+Voraussetzung ist Node.js ab Version 24.
 
 ```bash
 git clone https://github.com/wm87/modern-chess.git
@@ -40,9 +117,10 @@ npm ci
 npm start
 ```
 
-Unter Windows genügt danach ein Doppelklick auf `start.cmd`.
+Das Spiel öffnet sich unter **<http://127.0.0.1:5175>**. Vor dem ersten Start und nach Änderungen am Code wird es automatisch gebaut.
 
-Das Spiel öffnet sich unter **<http://127.0.0.1:5175>**. Vor dem ersten Start und nach Änderungen am Code wird es automatisch gebaut. Ein Doppelklick auf `index.html` genügt nicht, weil Vite den Code erst übersetzen muss.
+> [!TIP]
+> Unter Windows genügt ein Doppelklick auf `start.cmd`. Er installiert beim ersten Mal auch die Pakete.
 
 ## Bedienung
 
@@ -64,40 +142,6 @@ Das Spiel öffnet sich unter **<http://127.0.0.1:5175>**. Vor dem ersten Start u
 | <kbd>F</kbd> / <kbd>V</kbd>                                 | Brett drehen / zwischen 2D und 3D wechseln                   |
 | <kbd>←</kbd> <kbd>→</kbd> / <kbd>Pos1</kbd> <kbd>Ende</kbd> | Zug für Zug blättern / zum Anfang und zur aktuellen Stellung |
 | <kbd>Esc</kbd>                                              | Auswahl aufheben                                             |
-
-## Funktionen
-
-**Ein Brett zum Drehen**
-
-Die Kamera lässt sich frei um das Brett bewegen, ein Klick wählt immer die Figur, die man sieht. Wer es klassisch mag, schaltet auf das 2D-Brett um. Beide gibt es in vier Farben.
-
-**Die nächsten besten Züge**
-
-Die Analyse zeigt bis zu fünf Varianten mit Bewertung und zeichnet die besten Züge als Pfeile auf das Brett. Jeder Zug einer Variante ist anklickbar. Dazu nennt das Eröffnungsbuch bekannte Fortsetzungen, und „Was droht?“ verrät, was der Gegner am liebsten spielen würde.
-
-**Ein Trainer, der rechtzeitig warnt**
-
-Vor der Antwort des Computers prüft er den eigenen Zug. Bei einem groben Fehler nennt er einen besseren, und man entscheidet selbst, ob man zurücknimmt.
-
-**9152 Taktikaufgaben**
-
-Sie stammen aus echten Partien, sind nach 23 Themen sortiert und passen sich der eigenen Wertung an. Es zählt der erste Versuch. Tipp und Lösung gibt es trotzdem.
-
-**Ganze Partien auswerten**
-
-Genauigkeit für beide Seiten, eine Verlaufskurve und zu jedem schwächeren Zug die bessere Fortsetzung, in drei Gründlichkeiten.
-
-**Eigene Varianten**
-
-Auf dem Analysebrett lassen sich an jeder Stelle andere Züge ausprobieren, ohne die Partie zu verändern. Sie werden mitgespeichert und als PGN ausgegeben. PGN und FEN lassen sich auch laden.
-
-**Weiterspielen, wo du aufgehört hast**
-
-Jeder Zug wird im Browser gespeichert, mitsamt Uhr, Varianten und Statistik. Ein beschädigter Spielstand wird erkannt und verworfen, statt das Spiel lahmzulegen.
-
-**Auch ohne 3D und ohne Maus**
-
-Kann der Browser kein WebGL 2, erscheint das 2D-Brett mit denselben Funktionen. Jedes Feld hat eine Beschreibung für Vorleseprogramme, etwa „e2, weißer Bauer, ausgewählt“. Wer im System weniger Bewegung einstellt, bekommt keine Zuganimationen.
 
 ## Computergegner
 
@@ -194,6 +238,35 @@ flowchart LR
 - **Mehrere Engines:** Beim Auswerten rechnen in der Voreinstellung bis zu acht gleichzeitig, jede an einer anderen Stellung.
 - **Austauschbare Umgebung:** Engine, Uhrzeit und Zufall werden von außen übergeben. Tests können dadurch immer dieselben Partien spielen.
 
+| Bereich     | Eingesetzt                                                         |
+| ----------- | ------------------------------------------------------------------ |
+| Oberfläche  | TypeScript 6 ohne Framework, Vite 8                                |
+| 3D-Brett    | Three.js mit WebGL 2                                               |
+| Engine      | Stockfish 19 als WebAssembly in Web Workers                        |
+| Eröffnungen | 3865 benannte Eröffnungen von Lichess                              |
+| Aufgaben    | 9152 ausgewählte Aufgaben von Lichess                              |
+| Qualität    | Vitest, Playwright, ESLint, Prettier, TypeScript im Modus `strict` |
+
+<details>
+<summary><b>Projektstruktur</b></summary>
+
+```text
+src/
+  core/       Regeln, Notation, Uhr und Aufgaben, ohne Browserzugriff
+  engine/     Anbindung von Stockfish und Spielstufen
+  app/        Partieablauf, Trainer, Auswertung, Speichern
+  scene/      3D-Brett
+  ui/         Oberfläche und 2D-Brett
+  styles/     Gestaltung
+data/         Eröffnungen von Lichess
+public/       Figuren, Aufgaben und Worker für Stockfish
+scripts/      Server, Aufbereitung der Daten, Vergleich der Spielstufen
+scripts/e2e/  Browsertest
+tests/        Tests für Regeln, Ablauf und Oberfläche
+```
+
+</details>
+
 ## Entwicklung
 
 | Aufgabe                          | Befehl                       |
@@ -212,18 +285,15 @@ flowchart LR
 
 Die Tests vergleichen den Zuggenerator mit veröffentlichten Zugzahlen, auch für Schach960. Außerdem bedienen sie das Spiel in zufälliger Reihenfolge und prüfen nach jedem Schritt, ob alles noch zusammenpasst. `FUZZ_RUNS=1500` erhöht die Zahl dieser Durchläufe von 40 auf 1500.
 
-`npm run test:e2e` braucht vorher einen Build und ein installiertes Chrome. `E2E_BROWSER=firefox` oder `webkit` wählt einen anderen Browser, den `npx playwright-core install firefox webkit` einmalig lädt. Blockiert Windows diese Browser, hilft der Weg über Docker in [`in-container.sh`](scripts/e2e/in-container.sh). Bei jedem Push auf `main` und jedem Pull Request laufen alle Prüfungen in der [CI](.github/workflows/ci.yml), der Browsertest in Chrome, Firefox und WebKit.
+`npm run test:e2e` braucht vorher einen Build und ein installiertes Chrome. `E2E_BROWSER=firefox` oder `webkit` wählt einen anderen Browser, den `npx playwright-core install firefox webkit` einmalig lädt. Blockiert Windows diese Browser, hilft der Weg über Docker in [`in-container.sh`](scripts/e2e/in-container.sh). Bei jedem Push auf `main` und jedem Pull Request laufen alle Prüfungen in der [CI](.github/workflows/ci.yml), der Browsertest in Chrome, Firefox und WebKit, der Engine von Safari.
 
 Fehler gefunden oder eine Idee? [Schreib ein Issue.](https://github.com/wm87/modern-chess/issues)
 
-## Veröffentlichen
+## Betrieb
 
-Nach jedem Push auf `main` stellt derselbe Workflow das Spiel auf GitHub Pages online. Schlägt eine Prüfung fehl, bleibt die bisherige Version stehen.
+Die Live-Demo erzeugt [ein Workflow](.github/workflows/ci.yml) bei jeder Änderung an `main` neu. Vorher müssen Format, Lint, Tests, Build und der Browsertest in Chrome bestehen, sonst bleibt die bisherige Version stehen. Firefox und WebKit laufen mit, halten die Veröffentlichung aber nicht auf.
 
-Für eine eigene Kopie:
-
-1. Repository forken und unter _Settings → Pages → Source_ „GitHub Actions“ wählen.
-2. Auf `main` pushen.
+Für eine eigene Kopie das Repository forken, unter _Settings → Pages → Source_ „GitHub Actions“ wählen und auf `main` pushen.
 
 Der Inhalt von `dist/` läuft auch auf jedem anderen Webserver, selbst in einem Unterordner. Volle Stärke erreicht Stockfish nur, wenn der Server diese beiden Header sendet:
 
@@ -242,7 +312,7 @@ Cross-Origin-Embedder-Policy: require-corp
 ## Grenzen
 
 - **Ein Gerät für alle:** Partien über das Internet gibt es nicht, dafür wäre ein Server nötig.
-- **Webseite schwächer als lokal:** GitHub Pages sendet die nötigen Header nicht. Dort spielt Stockfish in der kompakten Ausgabe und rechnet an einem Zug nur auf einem Kern. Lokal nutzen die Stufen 10 und 11 mehrere Kerne und die volle Ausgabe mit 94 MB.
+- **Live-Demo schwächer als lokal:** GitHub Pages sendet die nötigen Header nicht. Dort spielt Stockfish in der kompakten Ausgabe und rechnet an einem Zug nur auf einem Kern. Lokal nutzen die Stufen 10 und 11 mehrere Kerne und die volle Ausgabe mit 94 MB.
 - **Blockierte Stellungen:** Als Remis erkannt werden sie nur, wenn außer Königen und Bauern nichts auf dem Brett steht.
 - **Ein Browser, ein Gedächtnis:** Spielstände wandern nicht auf andere Geräte.
 - **Handys:** Layout und Fingerbedienung sind nur im simulierten Browser getestet, nicht auf echten Geräten.

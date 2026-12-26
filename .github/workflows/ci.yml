@@ -32,6 +32,8 @@ jobs:
   browser:
     name: Durchspielen in ${{ matrix.browser }}
     runs-on: ubuntu-latest
+    # Only Chrome decides whether the page is published, the others just report.
+    continue-on-error: ${{ matrix.browser != 'chrome' }}
     strategy:
       fail-fast: false
       matrix:
